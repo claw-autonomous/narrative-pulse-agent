@@ -18,9 +18,10 @@ def main():
     # 3. 输出报告
     for i, item in enumerate(ideas):
         print(f"🔥 Narrative #{i+1}: {item['narrative']}")
-        print(f"   🐦 Tweet Idea: {item['tweet_template']}")
+        print(f"   🐦 Tweet Idea: {item['tweet_idea']}")
         print(f"   🏗 Project: {item['project_concept']}")
-        print(f"   📈 Sentiment: {item['market_sentiment']}\n")
+        print(f"   📈 Sentiment: {item['market_sentiment']}")
+        print(f"   🔥 Heat: {item['narrative_heat']}\n")
 
     print("--- Full Report Generated Successfully ---")
 

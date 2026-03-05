@@ -8,16 +8,21 @@ class NarrativeDetector:
         # 模拟 100 条最新的推文/Cast 数据 (实际应用中可接入 API)
         self.raw_data = raw_data or [
             "Solana AI Agents are the future of DeFi. #Solana #AI",
-            "Just built an autonomous agent using Anchor. #Rust",
-            "Why is everyone talking about Virtuals Protocol? $VIRTUAL",
-            "Agentic wallets are a game changer for on-chain AI.",
+            "Just built an autonomous agent using Anchor on Solana. #Rust #Solana",
+            "Why is everyone talking about Virtuals Protocol? $VIRTUAL #AI #Base",
+            "Agentic wallets are a game changer for on-chain AI and Solana.",
             "Prediction markets meet AI agents. A match made in heaven.",
-            "The narrative of 2026: Fully autonomous digital workers.",
-            "DePIN + AI is the real value of crypto. Check out IO.net.",
-            "Autonomous trading agents are outperforming human traders.",
-            "The intersection of social protocols and agentic intent.",
-            "Integrating Gemini API with Solana for better prompt execution."
-        ] * 10 # 扩充数据量
+            "The narrative of 2026: Fully autonomous digital workers on Solana.",
+            "DePIN + AI is the real value of crypto. Check out IO.net on Solana.",
+            "Autonomous trading agents are outperforming human traders on Jupiter.",
+            "The intersection of social protocols and agentic intent is here.",
+            "Integrating Gemini API with Solana for better prompt execution.",
+            "Pyth Network price feeds for AI agents are critical.",
+            "Jito Bundles for autonomous MEV bots on Solana.",
+            "Liquid Staking and AI Agents: The next frontier.",
+            "Sonic SVM is incredibly fast for agentic micro-transactions.",
+            "Helius RPCs are the backbone of my autonomous trading bot."
+        ] * 10 
 
     def detect_trending_narratives(self, top_n=3):
         """利用 TF-IDF 提取最热关键词 (叙事)"""
@@ -33,14 +38,19 @@ class NarrativeDetector:
         
         # 过滤掉一些噪音关键词，返回前 N 个叙事
         results = []
-        for word, score in scored_narratives[:20]:
-            if len(word) > 3 and word not in ["just", "that", "this", "from"]:
-                results.append({"narrative": word, "score": round(float(score), 4)})
+        blacklist = ["just", "that", "this", "from", "check", "built", "future", "using"]
+        for word, score in scored_narratives:
+            if len(word) > 3 and word.lower() not in blacklist:
+                # 进一步过滤掉纯数字或符号
+                if any(c.isalpha() for c in word):
+                    results.append({"narrative": word, "score": round(float(score), 4)})
+            if len(results) >= top_n * 3: # 收集足够多后再切片
+                break
         
         return results[:top_n]
 
 if __name__ == "__main__":
     detector = NarrativeDetector()
-    trends = detector.detect_trending_narratives()
+    trends = detector.detect_trending_narratives(top_n=5)
     print("🔥 Detected Trending Narratives (Solana Ecosystem):")
     print(json.dumps(trends, indent=2))
